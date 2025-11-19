@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITE130 – Interaktiva användargränssnitt | Mälardalens universitet</title>
+    <!-- Include Bootstrap CSS for responsive design -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.6.0/css/bootstrap.min.css">
+    <!-- Include Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* General body styling */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+            color: #212529;
+            margin: 0;
+            padding: 0;
+            overflow-y: auto;
+            line-height: 1.6;
+        }
+
+        /* Header section with background image and gradient */
+        .mdu-header {
+            background: linear-gradient(rgba(255, 130, 0, 0.8), rgba(255, 130, 0, 0.8)), url('https://example.com/student-background.jpg') no-repeat center center;
+            background-size: cover;
+            color: #fff;
+            padding: 3rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .mdu-header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+        .mdu-header h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-top: 1rem;
+        }
+        /* Styling for sections */
+        .section {
+            padding: 5rem 1rem;
+            height: auto;
+            display: block;
+            scroll-snap-align: unset;
+        }
+
+        /* Light-themed section */
+        .section-light {
+            background-color: #fff;
+            scroll-snap-align: start;
+        }
+
+        /* Dark-themed section */
+        .section-dark {
+            background-color: #222;
+            color: #fff;
+            scroll-snap-align: start;
+        }
+
+        /* Styling for the speech bubble */
+        .bubble {
+            background: #fff;
+            border-left: 6px solid #ff8200;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 3s ease-in-out;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .bubble:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        .bubble h3 {
+            color: #ff8200;
+        }
+
+        /* Footer styling */
+        .footer {
+            background-color: #343a40;
+            color: #fff;
+            padding: 2rem 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        .footer a {
+            color: #ff8200;
+            text-decoration: none;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Keyframe animations */
+        @keyframes moveLeftRight {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-10px);
+            }
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        @keyframes slideIn {
+            from {
+                transform: translateX(-100%);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.5);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+        html {
+            scroll-snap-type: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header section -->
+    <header class="mdu-header">
+        <div class="container">
+            <h1>Mälardalens universitet</h1>
+            <h2>ITE130 – Interaktiva användargränssnitt</h2>
+        </div>
+    </header>
+
+    <!-- Student story section -->
+    <section class="section section-light">
+        <div class="container d-flex align-items-start">
+            <!-- Profile picture with animation -->
+            <div class="profile-pic-animated rounded-circle bg-warning d-flex justify-content-center align-items-center" style="width: 100px; height: 100px; margin-right: 2rem; animation: moveLeftRight 2s infinite alternate;">
+                <!-- SVG avatar inside the circle -->
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="border-radius: 50%;">
+                    <circle cx="32" cy="32" r="32" fill="#ff8200"/>
+                    <ellipse cx="32" cy="26" rx="12" ry="12" fill="#fff"/>
+                    <ellipse cx="32" cy="46" rx="18" ry="10" fill="#fff"/>
+                    <circle cx="32" cy="26" r="9" fill="#e0a96d"/>
+                    <ellipse cx="32" cy="34" rx="7.5" ry="3.5" fill="#e0a96d"/>
+                    <circle cx="26" cy="25" r="1.5" fill="#222"/>
+                    <circle cx="38" cy="25" r="1.5" fill="#222"/>
+                    <path d="M28 30 Q32 33 36 30" stroke="#222" stroke-width="1.5" fill="none"/>
+                </svg>
+            </div>
+            <!-- Speech bubble with student story -->
+            <div class="bubble">
+                <h3>En student berättar</h3>
+                <p>"Jag tycker att ITE130 är en riktigt rolig kurs! Vi får lära oss att skapa moderna och interaktiva webbsidor med HTML, CSS och ramverk som Bootstrap. Det är kul att se hur design och kod kan mötas för att skapa användarvänliga gränssnitt."</p>
+                <p class="font-italic">– Saron, student på MDU</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checklist section -->
+    <section class="section section-dark">
+        <div class="container">
+            <h2>Checklista för ITE130</h2>
+            <ul class="list-unstyled">
+                <!-- Checklist items with animations -->
+                <li style="animation: slideIn 2s ease-in-out;">✔️ Delta på föreläsningar och övningar</li>
+                <li style="animation: slideIn 2s ease-in-out;">✔️ Testa att skapa responsiva webbsidor</li>
+                <li style="animation: slideIn 2s ease-in-out;">✔️ Utforska Bootstrap och andra ramverk</li>
+                <li style="animation: slideIn 2s ease-in-out;">✔️ Arbeta med Git och GitHub</li>
+                <li style="animation: slideIn 2s ease-in-out;">✔️ Diskutera och samarbeta med andra studenter</li>
+                <li style="animation: slideIn 2s ease-in-out;">✔️ Ställ frågor till lärare och handledare</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Fact box section -->
+    <section class="section section-light">
+        <div class="container">
+            <h2>Vad är Git?</h2>
+            <p style="animation: zoomIn 2s ease-in-out;">Git är ett versionshanteringssystem som används för att spara, spåra och samarbeta kring kod. Med Git kan du enkelt gå tillbaka till tidigare versioner, arbeta i team och undvika att skriva över varandras arbete. Git används ofta tillsammans med GitHub för att dela kod online.</p>
+            <ul>
+                <li><b>Initiera repo:</b> <code>git init</code></li>
+                <li><b>Lägg till fil:</b> <code>git add filnamn</code></li>
+                <li><b>Spara ändring:</b> <code>git commit -m "Kommentar"</code></li>
+                <li><b>Skicka till GitHub:</b> <code>git push</code></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Eskilstuna Images Section -->
+    <section class="section section-light">
+        <div class="container">
+            <h2>Välkommen till Eskilstuna</h2>
+            <p>Eskilstuna är en stad full av möjligheter för studenter. Här finns allt från mysiga caféer till moderna bibliotek.</p>
+            <div class="bubble mb-4">
+                <img src="https://example.com/eskilstuna1.jpg" alt="Eskilstuna vy" class="img-fluid rounded mb-3">
+                <p>En vacker vy över Eskilstuna som visar stadens charm.</p>
+            </div>
+            <div class="bubble mb-4">
+                <img src="https://example.com/eskilstuna2.jpg" alt="Eskilstuna park" class="img-fluid rounded mb-3">
+                <p>En av Eskilstunas många gröna parker, perfekt för avkoppling.</p>
+            </div>
+            <div class="bubble mb-4">
+                <img src="https://example.com/eskilstuna3.jpg" alt="Eskilstuna centrum" class="img-fluid rounded mb-3">
+                <p>Eskilstunas centrum med sina mysiga caféer och butiker.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profiles Sharing Study Experiences -->
+    <section class="section section-dark">
+        <div class="container">
+            <h2>Studentprofiler</h2>
+            <div class="bubble mb-4">
+                <img src="https://example.com/profile1.jpg" alt="Studentprofil 1" class="img-fluid rounded-circle mb-3" style="width: 150px; height: 150px;">
+                <h3>Anna</h3>
+                <p>"Att studera på MDU har varit en fantastisk upplevelse. Jag älskar gemenskapen och alla möjligheter som erbjuds."</p>
+            </div>
+            <div class="bubble mb-4">
+                <img src="https://example.com/profile2.jpg" alt="Studentprofil 2" class="img-fluid rounded-circle mb-3" style="width: 150px; height: 150px;">
+                <h3>Johan</h3>
+                <p>"Kurserna är både utmanande och roliga. Jag har lärt mig så mycket och träffat vänner för livet."</p>
+            </div>
+            <div class="bubble mb-4">
+                <img src="https://example.com/profile3.jpg" alt="Studentprofil 3" class="img-fluid rounded-circle mb-3" style="width: 150px; height: 150px;">
+                <h3>Sara</h3>
+                <p>"MDU har gett mig verktygen jag behöver för att lyckas i min karriär. Jag rekommenderar det starkt!"</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer section -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Mälardalens universitet | Kurs: ITE130</p>
+            <p><a href="#">Tillbaka till toppen</a></p>
+        </div>
+    </footer>
+
+    <!-- Include Bootstrap JS and dependencies -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
